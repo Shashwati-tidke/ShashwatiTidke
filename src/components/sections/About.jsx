@@ -1,91 +1,62 @@
+import { Code, LayoutTemplate, Server, Brain } from "lucide-react";
 import { RevealOnScroll } from "../RevealOnScroll";
 
+const SKILL_GROUPS = [
+  {
+    title: "Languages",
+    icon: <Code size={20} className="text-blue-400" aria-hidden="true" />,
+    skills: ["C++", "Python", "Java", "JavaScript", "C", "SQL"],
+  },
+  {
+    title: "Frontend",
+    icon: <LayoutTemplate size={20} className="text-blue-400" aria-hidden="true" />,
+    skills: ["React", "HTML", "CSS", "Tailwind CSS", "Bootstrap"],
+  },
+  {
+    title: "Backend & Databases",
+    icon: <Server size={20} className="text-blue-400" aria-hidden="true" />,
+    skills: ["Node.js", "Express", "MongoDB", "Oracle"],
+  },
+  {
+    title: "ML & Tools",
+    icon: <Brain size={20} className="text-blue-400" aria-hidden="true" />,
+    skills: ["Deep Learning", "NLP", "Docker", "Git", "Azure", "ELK Stack"],
+  },
+];
+
 export const About = () => {
-  const frontendSkills = [
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Tailwind CSS",
-    "Bootstrap",
-  ];
-
-  const backendSkills = [
-    "Node.js",
-    "Express",
-    "MongoDB",
-    "SQL",
-    "Python",
-  ];
-
-  const programmingLanguages = ["JavaScript", "Python", "Java", "C++", "C"];
-
   return (
-    <section id="about" className="flex items-center justify-center py-20">
+    <section id="skills" className="flex items-center justify-center py-20">
       <RevealOnScroll>
         <div className="max-w-3xl mx-auto px-4 text-left">
           {/* SECTION TITLE */}
           <h2 className="text-3xl font-bold mb-8 bg-gradient-to-r from-blue-500 to-cyan-400 bg-clip-text text-transparent text-center">
-            About Me
+            Skills
           </h2>
 
-          {/* ABOUT ME CARD */}
-          <div className="rounded-xl p-8 border border-white/10 bg-[#0d0d0d] hover:-translate-y-1 transition-all text-left">
-            <p className="text-gray-300 mb-6">
-              Developer with strong foundations in software engineering, system
-              automation and full-stack development, focused on delivering clean,
-              optimized solutions.
-            </p>
-
-            {/* SKILLS GRID */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* FRONTEND */}
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all text-left">
-                <h3 className="text-xl font-bold mb-4 text-white">Frontend</h3>
-                <div className="flex flex-wrap gap-2 justify-start">
-                  {frontendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 text-center px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition-all"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* BACKEND */}
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all text-left">
-                <h3 className="text-xl font-bold mb-4 text-white">Backend</h3>
-                <div className="flex flex-wrap gap-2 justify-start">
-                  {backendSkills.map((tech, key) => (
-                    <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 text-center px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition-all"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* PROGRAMMING LANGUAGES */}
-              <div className="rounded-xl p-6 hover:-translate-y-1 transition-all md:col-span-2 text-left">
-                <h3 className="text-xl font-bold mb-4 text-white">
-                  Programming Languages
+          {/* SKILL CARDS */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {SKILL_GROUPS.map(({ title, icon, skills }) => (
+              <div
+                key={title}
+                className="rounded-xl p-5 border border-white/10 bg-[#0d0d0d] hover:border-blue-500/30 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)] transition-all"
+              >
+                <h3 className="flex items-center gap-2 text-lg font-semibold text-white mb-4">
+                  {icon}
+                  {title}
                 </h3>
-                <div className="flex flex-wrap gap-2 justify-start">
-                  {programmingLanguages.map((tech, key) => (
+                <div className="flex flex-wrap gap-2">
+                  {skills.map((skill) => (
                     <span
-                      key={key}
-                      className="bg-blue-500/10 text-blue-500 text-center px-3 py-1 rounded-full text-sm hover:bg-blue-500/20 hover:shadow-[0_2px_8px_rgba(59,130,246,0.2)] transition-all"
+                      key={skill}
+                      className="bg-blue-500/15 text-blue-300 px-3 py-1 rounded-full text-sm"
                     >
-                      {tech}
+                      {skill}
                     </span>
                   ))}
                 </div>
               </div>
-            </div>
+            ))}
           </div>
 
           {/* EDUCATION */}
@@ -95,6 +66,14 @@ export const About = () => {
             </h3>
             <div id="education" className="grid grid-cols-1 gap-6">
               <div className="p-6 rounded-xl bg-[#0d0d0d] border border-white/10 hover:border-blue-500/30 hover:shadow-[0_0_15px_rgba(59,130,246,0.15)] transition-all text-left">
+                <div className="mb-6">
+                  <h2 className="text-lg font-semibold text-gray-100 mb-1">
+                    MKSSS Cummins College of Engineering, Pune
+                  </h2>
+                  <p className="text-gray-300">M.Tech in Computer Engineering</p>
+                  <p className="text-gray-500 text-sm mt-1">Aug 2026 – May 2028</p>
+                </div>
+
                 <div className="mb-6">
                   <h2 className="text-lg font-semibold text-gray-100 mb-1">
                     Vishwakarma Institute of Technology, Pune

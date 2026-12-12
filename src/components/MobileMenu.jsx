@@ -1,4 +1,4 @@
-import resumePdf from "../../public/resume.pdf";
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
   return (
@@ -35,7 +35,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
         Home
       </a>
       <a
-        href="#about"
+        href="#skills"
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300
             ${
@@ -43,7 +43,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
             }        
     `}
       >
-        About
+        Skills
       </a>
       <a
         href="#projects"
@@ -79,7 +79,7 @@ export const MobileMenu = ({ menuOpen, setMenuOpen }) => {
         Experience
       </a>
       <a
-        href={resumePdf}
+        href={resumeUrl}
         download="Shashwati_Tidke_CV.pdf"
         onClick={() => setMenuOpen(false)}
         className={`text-2xl font-semibold text-white my-4 transform transition-transform duration-300

@@ -13,13 +13,22 @@ export const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setSuccessMsg("");
+
+    const { VITE_SERVICE_ID, VITE_TEMPLATE_ID, VITE_PUBLIC_KEY } =
+      import.meta.env;
+
+    if (!VITE_SERVICE_ID || !VITE_TEMPLATE_ID || !VITE_PUBLIC_KEY) {
+      setSuccessMsg("Email service is not configured. Check the .env file.");
+      return;
+    }
 
     emailjs
       .sendForm(
-        import.meta.env.VITE_SERVICE_ID,
-        import.meta.env.VITE_TEMPLATE_ID,
+        VITE_SERVICE_ID,
+        VITE_TEMPLATE_ID,
         e.target,
-        import.meta.env.VITE_PUBLIC_KEY
+        VITE_PUBLIC_KEY
       )
       .then(() => {
         setSuccessMsg("Message successfully sent!");
@@ -28,9 +37,17 @@ export const Contact = () => {
         // Hide success message after 3 seconds
         setTimeout(() => setSuccessMsg(""), 3000);
       })
-      .catch(() =>
-        setSuccessMsg("Oops! Something went wrong. Please try again.")
-      );
+      .catch((error) => {
+        console.error("EmailJS send failed:", error);
+        const errorMessage = error?.text || "";
+        const message = errorMessage.includes("Invalid grant")
+          ? "Email service is temporarily unavailable. Please try again later."
+          : errorMessage ||
+            "Message could not be sent. Check your EmailJS service and template settings.";
+        setSuccessMsg(
+          message
+        );
+      });
   };
 
   return (
@@ -86,7 +103,7 @@ export const Contact = () => {
 
             <button
               type="submit"
-              className="border border-blue-500/50 text-blue-500 py-3 px-6 rounded font-medium transition-all hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:bg-blue-500/10"
+              className="block mx-auto border border-blue-500/50 text-blue-500 py-3 px-6 rounded font-medium transition-all hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:bg-blue-500/10"
             >
               Send Message
             </button>

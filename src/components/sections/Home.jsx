@@ -1,50 +1,56 @@
 import { useState, useEffect } from "react";
 import { RevealOnScroll } from "../RevealOnScroll";
 import profileImg from "../../assets/profile.jpg";
-import resumePdf from "../../../public/resume.pdf";
+
+// TEXT ROTATION WITH TYPING EFFECT
+// Kept outside the component so the array identity is stable across renders.
+const TEXTS = [
+  "a Programmer.",
+  "a Developer.",
+  "an Engineer.",
+  "a Maths Enthusiast.",
+  "a Physics Enthusiast.",
+];
+
+const TYPING_SPEED = 90; // per character
+const DELETING_SPEED = 40; // per character
+const DELAY_BETWEEN_WORDS = 1200; // pause once a word is fully typed
+
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export const Home = () => {
-  // TEXT ROTATION WITH TYPING EFFECT
-  const texts = [
-    "a Programmer.",
-    "a Developer.",
-    "an Engineer.",
-    "a Maths Enthusiast.",
-    "a Physics Enthusiast.",
-  ];
-
-  const typingSpeed = 90;      // Typing speed per character
-  const deletingSpeed = 40;    // Deleting speed per character
-  const delayBetweenWords = 1200; // Pause before deleting
-
   const [loop, setLoop] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const [text, setText] = useState("");
-  const [speed, setSpeed] = useState(typingSpeed);
 
   useEffect(() => {
-    const handleTyping = () => {
-      const current = loop % texts.length;
-      const fullText = texts[current];
+    const fullText = TEXTS[loop % TEXTS.length];
 
-      if (isDeleting) {
-        setText(fullText.substring(0, text.length - 1));
-        setSpeed(deletingSpeed);
-      } else {
-        setText(fullText.substring(0, text.length + 1));
-        setSpeed(typingSpeed);
-      }
+    // Word fully typed: pause, then start deleting.
+    if (!isDeleting && text === fullText) {
+      const pause = setTimeout(() => setIsDeleting(true), DELAY_BETWEEN_WORDS);
+      return () => clearTimeout(pause);
+    }
 
-      if (!isDeleting && text === fullText) {
-        // Pause before deleting
-        setTimeout(() => setIsDeleting(true), delayBetweenWords);
-      } else if (isDeleting && text === "") {
-        setIsDeleting(false);
-        setLoop(loop + 1);
-      }
-    };
+    const timer = setTimeout(
+      () => {
+        if (!isDeleting) {
+          setText(fullText.substring(0, text.length + 1));
+          return;
+        }
 
-    const timer = setTimeout(handleTyping, speed);
+        const next = fullText.substring(0, text.length - 1);
+        setText(next);
+
+        // Word fully deleted: advance to the next one.
+        if (next === "") {
+          setIsDeleting(false);
+          setLoop((prev) => prev + 1);
+        }
+      },
+      isDeleting ? DELETING_SPEED : TYPING_SPEED
+    );
+
     return () => clearTimeout(timer);
   }, [text, isDeleting, loop]);
 
@@ -123,7 +129,7 @@ export const Home = () => {
             {/* Resume Button */}
             <div>
               <a
-                href={resumePdf}
+                href={resumeUrl}
                 download="Shashwati_Tidke_CV.pdf"
                 className="border border-blue-500/50 text-blue-500 py-3 px-6 rounded font-medium transition-all hover:-translate-y-0.5 hover:shadow-[0_0_15px_rgba(59,130,246,0.2)] hover:bg-blue-500/10"
               >

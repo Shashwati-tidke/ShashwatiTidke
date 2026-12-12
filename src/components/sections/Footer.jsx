@@ -8,7 +8,7 @@ export const Footer = () => {
       <div className="container mx-auto px-4 flex flex-col items-center text-center space-y-3">
 
         {/* Name / Branding */}
-        <h5 className="text-mds text-gray-100 tracking-wide">
+        <h5 className="text-sm text-gray-100 tracking-wide">
           This site is developed by <span className="text-blue-500">Shashwati Tidke</span>
         </h5>
 

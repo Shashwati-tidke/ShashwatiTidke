@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import resumePdf from "../../public/resume.pdf";
+
+const resumeUrl = `${import.meta.env.BASE_URL}resume.pdf`;
 
 export const Navbar = ({ menuOpen, setMenuOpen }) => {
   useEffect(() => {
@@ -7,7 +8,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
   }, [menuOpen]);
 
   return (
-    <nav className="fixed top-0 w-full z-40 bg-[rgba(10, 10, 10, 0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
+    <nav className="fixed top-0 w-full z-40 bg-[rgba(10,10,10,0.8)] backdrop-blur-lg border-b border-white/10 shadow-lg">
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex justify-between items-center h-16">
           <a
@@ -29,8 +30,8 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
             <a href="#home" className="text-gray-300 hover:text-white transition-colors">
               Home
             </a>
-            <a href="#about" className="text-gray-300 hover:text-white transition-colors">
-              About
+            <a href="#skills" className="text-gray-300 hover:text-white transition-colors">
+              Skills
             </a>
             <a href="#projects" className="text-gray-300 hover:text-white transition-colors">
               Projects
@@ -42,7 +43,7 @@ export const Navbar = ({ menuOpen, setMenuOpen }) => {
               Experience
             </a>
             <a
-              href={resumePdf}
+              href={resumeUrl}
               download="Shashwati_Tidke_CV.pdf"
               className="text-gray-300 hover:text-white transition-colors"
             >
